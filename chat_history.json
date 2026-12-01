@@ -1,0 +1,18 @@
+[
+    {
+        "role": "user",
+        "content": "string"
+    },
+    {
+        "role": "bot",
+        "content": "Sorry! I did not understand."
+    },
+    {
+        "role": "user",
+        "content": "hello"
+    },
+    {
+        "role": "bot",
+        "content": "Hi! How are you?"
+    }
+]
