@@ -1,15 +1,15 @@
 # 🌸 Iris Flower Dataset – Exploratory Data Analysis (EDA)
 
 <p align="center">
-  **Exploring, Visualizing and Understanding Data with Python**
+  <b>Exploring, Visualizing and Understanding Data with Python</b>
 </p>
 
 <p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.14-blue?logo=python)
-  ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)
-  ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557c)
-  ![Seaborn](https://img.shields.io/badge/Seaborn-Statistical%20Plots-4c72b0)
-  ![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?logo=scikitlearn)
+  <img src="https://img.shields.io/badge/Python-3.14-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas" alt="Pandas">
+  <img src="https://img.shields.io/badge/Matplotlib-Visualization-11557c" alt="Matplotlib">
+  <img src="https://img.shields.io/badge/Seaborn-Statistical%20Plots-4c72b0" alt="Seaborn">
+  <img src="https://img.shields.io/badge/Scikit--Learn-Machine%20Learning-F7931E?logo=scikitlearn" alt="Scikit-learn">
 </p>
 
 ---
@@ -63,7 +63,7 @@ The objective is to understand the dataset, identify patterns, visualize relatio
 | Seaborn | Statistical visualization |
 | Scikit-learn | Dataset loading and feature scaling |
 
-## 📈 Exploratory Data Analysis
+## 📈 Data Visualizations
 
 The following visualizations were created to understand the dataset.
 
@@ -85,7 +85,7 @@ Displays the correlation between numerical features and helps identify strongly 
 ### 6. 📦 Box Plot
 Helps identify potential outliers in sepal length.
 
-## 🔍 Data Analysis Performed
+## 🔍 Exploratory Data Analysis Performed
 
 - Dataset inspection using `head()`, `shape()`, `info()` and `describe()`.
 - Missing-value analysis.
@@ -94,7 +94,7 @@ Helps identify potential outliers in sepal length.
 - Outlier detection.
 - Identification of categorical and numerical features.
 
-## ⚙️ Data Preprocessing Concepts
+## ⚙️ Data Preprocessing
 
 **One-Hot Encoding:** Converted categorical species labels into numerical indicator columns.
 
@@ -104,8 +104,8 @@ Helps identify potential outliers in sepal length.
 
 The dataset was prepared to understand the basic structure of a classification problem.
 
-- **Input (X):** Sepal length, sepal width, petal length and petal width.
-- **Target (y):** Iris flower species.
+- **Input Features (X):** Sepal length, sepal width, petal length and petal width.
+- **Target Variable (y):** Iris flower species.
 
 The objective is to predict the flower species based on its measurements.
 
@@ -120,14 +120,13 @@ day8/
 
 ## ▶️ How to Run
 
-1. Clone the repository.
-2. Install the required libraries:
+### 1. Install Required Libraries
 
 ```bash
 uv pip install pandas matplotlib seaborn scikit-learn
 ```
 
-3. Run the Python file:
+### 2. Run the Python File
 
 ```bash
 python eda.py
@@ -149,7 +148,7 @@ Through this practical, I learned:
 ---
 
 <p align="center">
-  **🚀 Day 8 – Internship Learning Journey**
+  <b>🚀 Day 8 – Internship Learning Journey</b>
   <br>
   Learning Python, Data Analysis and Machine Learning step by step.
 </p>
