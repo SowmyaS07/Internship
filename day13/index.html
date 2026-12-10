@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 13 AI Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .chat-container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #chat-box {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .user {
+            background: #dbeafe;
+            text-align: right;
+        }
+
+        .bot {
+            background: #e5e7eb;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <h2>Day 13 AI Chatbot</h2>
+
+    <div id="chat-box"></div>
+
+    <div class="input-area">
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Type your message..."
+        >
+
+        <button id="send-button" onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const chatBox = document.getElementById("chat-box");
+
+    const input = document.getElementById("message");
+
+    const sendButton = document.getElementById("send-button");
+
+    const sessionId = crypto.randomUUID();
+
+
+    function addMessage(text, sender) {
+
+        const message = document.createElement("div");
+
+        message.className = "message " + sender;
+
+        message.textContent = text;
+
+        chatBox.appendChild(message);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        return message;
+    }
+
+
+    async function sendMessage() {
+
+        const userMessage = input.value.trim();
+
+        if (!userMessage || sendButton.disabled) {
+            return;
+        }
+
+        addMessage(userMessage, "user");
+
+        input.value = "";
+
+        sendButton.disabled = true;
+
+        const botMessage = addMessage("", "bot");
+
+        try {
+
+            const response = await fetch("/chat/stream", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    session_id: sessionId,
+
+                    message: userMessage
+
+                })
+
+            });
+
+
+            if (!response.ok || !response.body) {
+                throw new Error("Unable to contact the chatbot.");
+            }
+
+            const reader = response.body.getReader();
+
+            const decoder = new TextDecoder();
+
+            while (true) {
+
+                const { value, done } = await reader.read();
+
+                if (done) {
+                    break;
+                }
+
+                botMessage.textContent += decoder.decode(value, {
+                    stream: true
+                });
+
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            botMessage.textContent += decoder.decode();
+
+        } catch (error) {
+
+            botMessage.textContent = "Something went wrong. Please try again.";
+
+        } finally {
+
+            sendButton.disabled = false;
+
+            input.focus();
+        }
+    }
+
+
+    input.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
