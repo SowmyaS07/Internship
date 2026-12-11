@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student AI Assistant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 75%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            background: #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .result {
+            margin-top: 15px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student AI Assistant</h1>
+
+    <!-- Chatbot -->
+    <div class="box">
+        <h2>Ask College Questions</h2>
+
+        <div id="chat"></div>
+
+        <input
+            type="text"
+            id="question"
+            placeholder="Ask your question..."
+        >
+
+        <button onclick="sendQuestion()">Send</button>
+    </div>
+
+    <!-- Sentiment Prediction -->
+    <div class="box">
+        <h2>Sentiment Prediction</h2>
+
+        <input
+            type="text"
+            id="sentimentText"
+            placeholder="Enter your text..."
+        >
+
+        <button onclick="predictSentiment()">Predict</button>
+
+        <div id="predictionResult" class="result"></div>
+    </div>
+
+</div>
+
+<script>
+
+    // Create a session ID
+    const sessionId = "student-session-1";
+
+
+    // Chatbot function
+    async function sendQuestion() {
+
+        const questionInput = document.getElementById("question");
+        const question = questionInput.value.trim();
+
+        if (!question) return;
+
+        const chat = document.getElementById("chat");
+
+        chat.innerHTML += `
+            <div class="message">
+                <b>You:</b> ${question}
+            </div>
+        `;
+
+        questionInput.value = "";
+
+        try {
+
+            const response = await fetch("/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    session_id: sessionId,
+                    question: question
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Chat request failed");
+            }
+
+            chat.innerHTML += `
+                <div class="message">
+                    <b>Assistant:</b> ${data.answer}
+                    <br><br>
+                    <b>Sources:</b> ${data.sources.join(", ") || "None"}
+                </div>
+            `;
+
+        } catch (error) {
+
+            chat.innerHTML += `
+                <div class="message">
+                    <b>Error:</b> ${error.message}
+                </div>
+            `;
+        }
+    }
+
+
+    // Sentiment prediction function
+    async function predictSentiment() {
+
+        const text = document.getElementById("sentimentText").value.trim();
+
+        if (!text) return;
+
+        const result = document.getElementById("predictionResult");
+
+        try {
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Prediction failed");
+            }
+
+            result.innerText = "Sentiment: " + data.sentiment;
+
+        } catch (error) {
+
+            result.innerText = "Error: " + error.message;
+        }
+    }
+
+</script>
+
+</body>
+</html>
